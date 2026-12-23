@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모의 제타</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #151516; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<iframe title="대화창"></iframe>
+<script>
+  // 방 번호는 주소에서, 방 제목과 캐릭터 이름은 ?title= 과 ?name= 에서 읽어 대화창에 넘긴다.
+  // 방이 아닌 주소로 열어도 대화창은 띄운다. 그래야 우체통이 주소를 보고 빠지는지 알 수 있다.
+  const query = new URLSearchParams(location.search);
+  query.set('room', location.pathname.split('/rooms/')[1] || 'lobby');
+  document.querySelector('iframe').src = `https://frame.pingpong.ai/v1/index.html?${query}`;
+</script>
+</body>
+</html>

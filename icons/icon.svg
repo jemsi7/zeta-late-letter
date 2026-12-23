@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 봉투 가장자리를 8의 배수에 두어 16px로 줄여도 선이 번지지 않는다. -->
+  <rect x="12" y="28" width="104" height="72" rx="10" fill="#f4f4f5" stroke="#52525b" stroke-width="8"/>
+  <path d="M16 32 64 72l48-40" fill="none" stroke="#52525b" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="64" cy="68" r="20" fill="#e5484d"/>
+</svg>

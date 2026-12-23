@@ -1,0 +1,179 @@
+:root {
+  color-scheme: dark;
+  --bg: #1c1c1e;
+  --card: #2a2a2d;
+  --card-hover: #36363a;
+  --track: #71717a;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  /* 글자로 쓰기에는 대비가 모자라서(4.4:1) 점과 스위치에만 쓴다. */
+  --accent: #e5484d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  gap: 12px;
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-wrap: balance;
+}
+
+button {
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.error {
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.empty {
+  padding: 8px 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* 크롬 팝업은 600px까지만 커진다. 목록만 스크롤해서 스위치가 늘 보이게 한다. */
+.letters {
+  display: grid;
+  gap: 8px;
+  max-height: 336px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.letters:empty {
+  display: none;
+}
+
+.letter {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--card);
+}
+
+/* 스크롤되는 목록 밖으로 나간 테두리는 잘리므로 안쪽에 그린다. */
+.letter button:focus-visible {
+  outline-offset: -2px;
+}
+
+.letter button:hover {
+  background: var(--card-hover);
+}
+
+.room {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.state {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.arrived .state {
+  color: var(--text);
+}
+
+.arrived .state::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.discard {
+  flex: none;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card);
+}
+
+.switch {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--track);
+  appearance: none;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::before {
+  margin-left: 19px;
+}

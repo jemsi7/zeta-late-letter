@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.zip
+
+# 시험하다 생기는 임시 크롬 프로필과 그림
+zeta-late-letter-*/
+.profile/
+shots/

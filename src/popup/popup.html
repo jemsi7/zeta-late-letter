@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>제타 우체통</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>제타 우체통</h1>
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <ul id="letters" class="letters"></ul>
+  <p id="read-count" data-ll="read-count" hidden></p>
+  <p id="empty" class="empty" data-ll="empty" hidden>제타 대화방 오른쪽 아래 우체통에서 첫 편지를 써 보세요.</p>
+
+  <div class="demo">
+    <div>
+      <label for="demo">시연용: 지금 도착</label>
+      <p id="demo-hint">켜 두면 사흘을 건너뛰어요. 끄면 원래 날짜로 돌아가요.</p>
+    </div>
+    <input id="demo" class="switch" data-ll="demo" type="checkbox" role="switch" aria-describedby="demo-hint">
+  </div>
+  <p>편지는 이 브라우저에만 저장돼요.</p>
+
+  <template id="letter-row">
+    <li class="letter">
+      <button type="button" class="room" data-ll="open-room">
+        <span class="name"></span>
+        <span class="state"></span>
+      </button>
+      <button type="button" class="discard" data-ll="discard">버리기</button>
+    </li>
+  </template>
+
+  <script src="../letter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
